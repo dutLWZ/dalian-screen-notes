@@ -1,6 +1,5 @@
 ---
 title: 放映法律风险分析
-titleEn: Legal Risk Analysis for Non-Commercial Screenings
 date: 2026-11-25
 order: 1
 ---
@@ -41,12 +40,3 @@ order: 1
 - 非营利 ≠ 合法；固定社群 ≠ 私人家庭；不公开招募 ≠ 自动豁免。
 - 影院有经营许可 ≠ 所有影片都能放；影片正版 ≠ 有公开放映权；流动放映备案 ≠ 公映许可证。
 - 核心方法：**先认定行为性质，再识别责任主体，最后适用具体处罚条款。**
-
-## English
-
-A condensed legal risk analysis for non-commercial screenings in mainland China. Not legal advice.
-
-- Key rules: unlicensed films must not be screened (Film Industry Promotion Law §20); fixed venues need a screening license (§24); mobile screening by individuals requires filing (§26); screening unlicensed films faces penalties (§49). Public screening authorization under the Copyright Law is a separate requirement from the film permit.
-- Analyze five dimensions: nature of the activity, organizer conduct, money flow, venue/equipment, and film source. No single factor decides legality.
-- Venues remain responsible even when renting out halls (2018 Beijing case: 200k RMB fine). Penalties can include confiscation and fines up to 500k RMB under §49.
-- Method: identify the conduct first, then the responsible parties, then the applicable penalty.

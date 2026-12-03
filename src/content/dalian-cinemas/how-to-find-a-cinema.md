@@ -1,6 +1,5 @@
 ---
 title: 如何寻找放映影院
-titleEn: How to Find a Cinema for Screenings
 date: 2026-11-25
 order: 1
 ---
@@ -26,10 +25,3 @@ order: 1
 - 放映机分辨率（2K / 4K）、是否支持 SMPTE / Interop DCP。
 - 是否支持自带 DCP 硬盘放映、是否需要 KDM。
 - 包场 / 试映的时间与费用。
-
-## English
-
-- Ask cinemas one by one on Dianping whether they support private bookings, test screenings, or hall rental with self-provided DCPs.
-- Prefer smaller cinemas (more flexible scheduling), keep the audience trusted and small, and go through acquaintances.
-- Stay low-profile: confirm the film's permit and authorization before screening (see the Legal Notes section).
-- Quality reference: ~20GB HD video (e.g. a ~2h 4K HEVC feature) is acceptable on a cinema screen; the final result still depends on encoding quality, DCP parameters and the venue, so verify with a real screening.

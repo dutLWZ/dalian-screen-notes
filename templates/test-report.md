@@ -1,9 +1,7 @@
 ---
-title: 影片名 / Film title
-titleEn: Film title (optional)
+title: 影片名
 date: 2026-11-23
 cinema: 在大众点评搜 XX影城
-cinemaEn: Search "XX" on Dianping (optional)
 picture: pass
 sound: pass
 subtitle: warn
@@ -18,5 +16,3 @@ cover: /images/optional-cover.jpg
 ---
 
 在这里写详细验证过程：画面、声音、字幕分别的情况，设备条件，发现的问题。
-
-Write the detailed verification process here.

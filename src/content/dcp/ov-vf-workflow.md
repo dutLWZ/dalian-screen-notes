@@ -1,6 +1,5 @@
 ---
 title: OV / VF 制作流程
-titleEn: OV/VF Authoring Workflow
 date: 2026-11-25
 order: 1
 ---
@@ -73,12 +72,3 @@ VF（Version File）是基于 OV 的版本文件，用于追加字幕等增量�
 然后使用影院的实际放映服务器进行最终验证。
 
 > DCP-o-matic Player 能播放，不等于影院服务器一定支持所有相同功能。
-
-## English
-
-This article comes from the project `dcp-authoring` skill.
-
-- **OV (Original Version)**: base version with Picture + Sound. Import the source MKV, set container/resolution/frame rate, generate and keep the full OV folder. Do not add subtitles that will go into the VF.
-- **VF (Version File)**: references the OV and adds subtitles only. Configure `Refer to` (Picture/Sound refer to OV, Subtitles not referred), enable the right subtitle track, ignore the subtitle-MKV's video/audio, and align timing.
-- **Delivery**: keep both OV and VF — never deliver a VF alone.
-- **Verification**: check in DCP-o-matic Player first, then on the cinema's actual server. Player playback ≠ cinema-server support.

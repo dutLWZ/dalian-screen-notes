@@ -1,5 +1,5 @@
 ---
-import { localize, useTranslations, type Locale } from '../i18n/ui';
+import { t, path } from '../i18n/ui';
 import '../styles/global.css';
 
 interface Props {
@@ -8,8 +8,6 @@ interface Props {
 }
 
 const { title, description = '' } = Astro.props;
-const locale = (Astro.currentLocale ?? 'zh') as Locale;
-const t = useTranslations(locale);
 
 const navItems = [
   { key: 'nav.home', path: '' },
@@ -21,14 +19,12 @@ const navItems = [
   { key: 'nav.about', path: 'about' },
 ];
 
-const otherLocale = locale === 'zh' ? 'en' : 'zh';
-const otherLocaleUrl = localize(otherLocale, '');
 const currentPath = Astro.url.pathname;
 const faviconUrl = `${import.meta.env.BASE_URL}favicon.svg`;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,16 +36,16 @@ const faviconUrl = `${import.meta.env.BASE_URL}favicon.svg`;
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={localize(locale, '')}>
+        <a class="brand" href={path('')}>
           <span class="brand-name">{t('site.name')}</span>
           <span class="brand-tag">{t('site.tagline')}</span>
         </a>
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" aria-label="主导航">
           {
             navItems.map((item) => {
-              const url = localize(locale, item.path);
+              const url = path(item.path);
               const isActive = item.path === ''
-                ? currentPath === localize(locale, '')
+                ? currentPath === path('')
                 : currentPath.startsWith(url);
               return (
                 <a class:list={['nav-link', { active: isActive }]} href={url}>
@@ -58,9 +54,6 @@ const faviconUrl = `${import.meta.env.BASE_URL}favicon.svg`;
               );
             })
           }
-          <a class="lang-switch" href={otherLocaleUrl} lang={otherLocale}>
-            {otherLocale === 'en' ? 'EN' : '中文'}
-          </a>
         </nav>
       </div>
     </header>

@@ -8,10 +8,8 @@ const tests = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/tests' }),
   schema: z.object({
     title: z.string(),
-    titleEn: z.string().optional(),
     date: z.coerce.date(),
     cinema: z.string(),
-    cinemaEn: z.string().optional(),
     picture: verdictEnum,
     sound: verdictEnum,
     subtitle: verdictEnum,
@@ -27,7 +25,6 @@ const tests = defineCollection({
 // Guides and info pages (DCP, subtitles, Dalian cinemas, legal).
 const guideSchema = z.object({
   title: z.string(),
-  titleEn: z.string().optional(),
   date: z.coerce.date(),
   order: z.number().default(0),
 });

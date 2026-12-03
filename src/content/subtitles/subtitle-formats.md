@@ -1,6 +1,5 @@
 ---
 title: 字幕类型与格式选择
-titleEn: Subtitle Formats and Selection
 date: 2026-11-25
 order: 1
 ---
@@ -43,9 +42,3 @@ PGS 的处理通常比 SRT 更复杂。本次案例使用的就是 SUP / PGS 字
 - 不要为了操作简单牺牲字幕质量。
 
 如果影片已有 SUP、同时也能拿到对应 SRT，先比较时间轴、文本准确性、换行、位置、样式，再决定用哪种。
-
-## English
-
-- **Text subtitles** (SRT, ASS/SSA): easier — rendered from fonts, editable, adjustable; still check encoding, CJK font, line breaks, timing, size/position.
-- **Image subtitles** (PGS/SUP): harder — stored as images, need stream/timed-text checks; position/scale depend on the source image size.
-- **Rule of thumb**: prefer accurate, complete text subtitles; keep PGS only when the original look must be preserved. Compare timing, accuracy, wrapping, position and style before choosing.

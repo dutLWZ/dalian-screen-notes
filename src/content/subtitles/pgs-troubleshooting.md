@@ -1,6 +1,5 @@
 ---
 title: PGS 字幕排查与位置调整
-titleEn: PGS Subtitle Troubleshooting and Positioning
 date: 2026-11-25
 order: 2
 ---
@@ -44,10 +43,3 @@ order: 2
 4. 再次播放验证。
 
 通常不需要重新制作 OV。因此要保存：OV 工程、VF 工程、OV 输出、VF 输出、使用的字幕源文件。
-
-## English
-
-- **No subtitle in MKV preview**: check PGS muxing, track recognition, `Use as`, `Open subtitles`, correct stream, parsing done, and whether a subtitle exists at the current time.
-- **Shows in MKV but not in VF**: check VF `Refer to`, MKV `Ignore video`, `Timed text`, timing alignment, and subtitle position.
-- **Position tuning**: don't copy values from other projects; test single/double lines and top/bottom overlays. In this case `Y = 9%` looked better than `Y = 0%` — a case-specific result, not a fixed rule.
-- **Repositioning**: edit the VF project, regenerate the VF, re-verify. Usually no need to redo the OV. Keep both projects, both outputs, and the subtitle source.

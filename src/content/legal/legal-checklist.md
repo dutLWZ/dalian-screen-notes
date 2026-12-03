@@ -1,6 +1,5 @@
 ---
 title: 证据保留与咨询问题清单
-titleEn: Evidence Checklist and Questions for Authorities
 date: 2026-11-25
 order: 2
 ---
@@ -44,8 +43,3 @@ order: 2
 5. 仅负责招募观众、不操作放映设备的个人，是否属于第四十九条的放映行为主体？
 
 建议要求主管部门说明具体法律依据，而不是只给出笼统结论。
-
-## English
-
-- Keep records: community history and membership, recruitment and signup records, chats with the cinema, payment flows and proof of (no) personal income; venue contract and license, receipts, service scope, projection operator, film-permit verification; film source, authorization documents, overseas release info, mainland permit info. Never delete or alter records.
-- Written questions to the local film authority: whether the activity is "public screening" (§2), mobile screening (§26), needs a license/filing, who bears responsibility for unlicensed films, and whether a recruiter-only organizer is a screening subject under §49. Ask for the specific legal basis of the reply.

@@ -1,68 +1,85 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { localize, useTranslations, type Locale } from '../i18n/ui';
-
-const locale = (Astro.currentLocale ?? 'zh') as Locale;
-const t = useTranslations(locale);
-
-const sections = [
-  { key: 'nav.tests', path: 'tests', desc: 'sections.tests.desc', icon: '🎬' },
-  { key: 'nav.dcp', path: 'dcp', desc: 'sections.dcp.desc', icon: '🎞️' },
-  { key: 'nav.subtitles', path: 'subtitles', desc: 'sections.subtitles.desc', icon: '💬' },
-  { key: 'nav.dalianCinemas', path: 'dalian-cinemas', desc: 'sections.cinemas.desc', icon: '🏙️' },
-  { key: 'nav.legal', path: 'legal', desc: 'sections.legal.desc', icon: '⚖️' },
-  { key: 'nav.about', path: 'about', desc: 'sections.about.desc', icon: 'ℹ️' },
-];
+import { t, path } from '../i18n/ui';
 
 const latestTests = (await getCollection('tests'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const skills = [
+  { name: 'cinema-verification', title: '影院适配性与实际放映验证' },
+  { name: 'dcp-authoring', title: 'DCP 制作与字幕版本管理' },
+  { name: 'legal-risk-screening', title: '中国大陆非商业性电影放映法律风险分析' },
+];
+
+const githubBase = 'https://github.com/dutLWZ/dalian-screen-notes';
+const skillUrl = (name: string, mode: 'blob' | 'raw') =>
+  `${githubBase}/${mode === 'blob' ? 'blob' : 'raw'}/main/.agents/skills/${name}/SKILL.md`;
 ---
 
 <Base title={t('home.hero.title')}>
   <section class="hero">
     <h1>{t('home.hero.title')}</h1>
     <p>{t('home.hero.subtitle')}</p>
-    <a class="cta" href={localize(locale, 'tests')}>{t('home.hero.cta')}</a>
   </section>
 
-  {
-    latestTests.length > 0 && (
-      <section>
-        <h2>{t('home.latest.title')}</h2>
-        <div class="grid">
-          {latestTests.map((entry) => {
-            const title = locale === 'en'
-              ? (entry.data.titleEn ?? entry.data.title)
-              : entry.data.title;
-            return (
-              <a class="card" href={localize(locale, `tests/${entry.id}`)}>
-                <h3>{title}</h3>
-                <p class="muted">
-                  {entry.data.date.toISOString().slice(0, 10)} · {entry.data.cinema}
-                </p>
-              </a>
-            );
-          })}
-        </div>
-        <p><a href={localize(locale, 'tests')}>{t('home.latest.more')} →</a></p>
-      </section>
-    )
-  }
-
-  <section>
-    <h2>{t('home.sections.title')}</h2>
-    <div class="grid">
+  <div class="feature-grid">
+    <section class="feature">
+      <span class="feature-icon">🎬</span>
+      <h2>{t('home.howto.title')}</h2>
+      <p>{t('home.howto.intro')}</p>
+      <ul class="plain">
+        <li>
+          <a href={path('dcp')}>{t('home.howto.ctaDcp')}</a>
+          <span class="sep">·</span>
+          <a href={path('subtitles')}>{t('home.howto.ctaSubtitles')}</a>
+        </li>
+        <li>
+          <a href={path('tests')}>{t('home.howto.ctaTests')}</a>
+          <span class="sep">·</span>
+          <a href={path('dalian-cinemas')}>{t('home.howto.ctaCinemas')}</a>
+        </li>
+      </ul>
       {
-        sections.map((s) => (
-          <a class="card" href={localize(locale, s.path)}>
-            <span class="card-icon">{s.icon}</span>
-            <h3>{t(s.key)}</h3>
-            <p>{t(s.desc)}</p>
-          </a>
-        ))
+        latestTests.length > 0 && (
+          <div class="latest-mini">
+            <strong>{t('home.howto.latest')}</strong>
+            <ul class="plain">
+              {latestTests.map((entry) => (
+                <li>
+                  <a href={path(`tests/${entry.id}`)}>{entry.data.title}</a>
+                  <span class="muted"> · {entry.data.date.toISOString().slice(0, 10)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
       }
-    </div>
+    </section>
+
+    <section class="feature feature-risk">
+      <span class="feature-icon">⚖️</span>
+      <h2>{t('home.risk.title')}</h2>
+      <p>{t('home.risk.intro')}</p>
+      <p><a class="cta" href={path('legal')}>{t('home.risk.cta')}</a></p>
+    </section>
+  </div>
+
+  <section class="skills">
+    <h2>{t('home.skills.title')}</h2>
+    <p class="muted">{t('home.skills.desc')}</p>
+    <ul class="skills-list">
+      {skills.map((s) => (
+        <li>
+          <span class="skill-name">{s.name}</span>
+          <span class="skill-title">{s.title}</span>
+          <span class="skill-links">
+            <a href={skillUrl(s.name, 'blob')}>GitHub</a>
+            <a href={skillUrl(s.name, 'raw')}>下载</a>
+          </span>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>

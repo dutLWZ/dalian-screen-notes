@@ -6,12 +6,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://dutlwz.github.io',
   base: '/dalian-screen-notes/',
-  i18n: {
-    defaultLocale: 'zh',
-    locales: ['zh', 'en'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
   integrations: [sitemap()],
 });

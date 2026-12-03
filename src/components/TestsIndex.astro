@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { localize, useTranslations, type Locale } from '../i18n/ui';
+import { t, path } from '../i18n/ui';
 
-const locale = (Astro.currentLocale ?? 'zh') as Locale;
-const t = useTranslations(locale);
 const tests = (await getCollection('tests')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
@@ -18,17 +16,12 @@ const tests = (await getCollection('tests')).sort(
       <p class="muted">{t('section.coming')}</p>
     ) : (
       <div class="grid">
-        {tests.map((entry) => {
-          const title = locale === 'en'
-            ? (entry.data.titleEn ?? entry.data.title)
-            : entry.data.title;
-          return (
-            <a class="card" href={localize(locale, `tests/${entry.id}`)}>
-              <h3>{title}</h3>
-              <p class="muted">{entry.data.date.toISOString().slice(0, 10)}</p>
-            </a>
-          );
-        })}
+        {tests.map((entry) => (
+          <a class="card" href={path(`tests/${entry.id}`)}>
+            <h3>{entry.data.title}</h3>
+            <p class="muted">{entry.data.date.toISOString().slice(0, 10)}</p>
+          </a>
+        ))}
       </div>
     )
   }
