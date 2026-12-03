@@ -24,23 +24,12 @@ const tests = defineCollection({
   }),
 });
 
-// Guides and info pages (DCP, subtitles, Dalian cinemas).
+// Guides and info pages (DCP, subtitles, Dalian cinemas, legal).
 const guideSchema = z.object({
   title: z.string(),
   titleEn: z.string().optional(),
   date: z.coerce.date(),
   order: z.number().default(0),
-});
-
-// Community and personal shares (board games, food reviews, etc.).
-const sharesSchema = z.object({
-  title: z.string(),
-  titleEn: z.string().optional(),
-  date: z.coerce.date(),
-  category: z.enum(['food', 'boardgame', 'community', 'other']),
-  rating: z.number().min(1).max(5).optional(),
-  dianpingSearch: z.string().optional(),
-  location: z.string().optional(),
 });
 
 export const collections = {
@@ -57,12 +46,8 @@ export const collections = {
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dalian-cinemas' }),
     schema: guideSchema,
   }),
-  'dalian-community': defineCollection({
-    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dalian-community' }),
-    schema: sharesSchema,
-  }),
-  shares: defineCollection({
-    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shares' }),
-    schema: sharesSchema,
+  legal: defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/legal' }),
+    schema: guideSchema,
   }),
 };

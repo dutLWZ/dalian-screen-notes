@@ -15,8 +15,8 @@ Code is MIT (`LICENSE`). Content is [CC BY-NC 4.0](https://creativecommons.org/l
 
 **不要在内容里公开任何联系方式**：电话、手机、微信号、详细门牌地址、邮箱都不要写。
 
-- 商户/影院一律写「在大众点评搜 **XX** 即可电话联系」。
-- 个人分享只代表个人观点，请附免责语气。
+- 影院一律写「在大众点评搜 **XX** 即可电话联系」。
+- 内容仅代表作者个人观点。
 
 Do **not** publish contact info (phone, WeChat ID, address, email). For venues, write “search **XX** on Dianping to call them” instead.
 
@@ -41,8 +41,7 @@ Do **not** publish contact info (phone, WeChat ID, address, email). For venues, 
 | DCP 制作 | `src/content/dcp/` | `templates/guide.md` |
 | 字幕工作流 | `src/content/subtitles/` | `templates/guide.md` |
 | 大连影院 | `src/content/dalian-cinemas/` | `templates/guide.md` |
-| 大连社区 | `src/content/dalian-community/` | `templates/share.md` |
-| 个人分享 | `src/content/shares/` | `templates/share.md` |
+| 法律风险 | `src/content/legal/` | `templates/guide.md` |
 
 ## 语言 · Language
 

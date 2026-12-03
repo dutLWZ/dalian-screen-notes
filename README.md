@@ -1,8 +1,8 @@
 # 银幕质检 · Screen QA
 
-记录影片画面、声音、字幕经过真实影院 DCP 放映链路后的实际效果，以及 DCP 制作、字幕工作流与大连本地信息。
+非商业放映的 DCP 制作与影院验证（大连）。记录个人制作的 DCP 经过真实影院放映链路后的画面、声音、字幕实际效果，分享 DCP 与字幕制作方法、大连本地放映资源与法律注意事项。
 
-Recording how picture, sound, and subtitles actually behave after going through a real cinema DCP projection chain — plus DCP authoring, subtitle workflows, and Dalian local info.
+DCP authoring & cinema verification for non-commercial screenings (Dalian). How personally authored DCPs actually behave through a real cinema projection chain — plus DCP/subtitle workflows, Dalian screening resources, and legal notes.
 
 **站点 / Site**：https://dutlwz.github.io/dalian-screen-notes/
 
@@ -13,9 +13,8 @@ Recording how picture, sound, and subtitles actually behave after going through 
 | 验证记录 Verification | 影片在真实影院 DCP 放映后的画面/声音/字幕验证结果 |
 | DCP 制作 | OV/VF 制作、字幕封装、合规性 |
 | 字幕工作流 | SRT/ASS/PGS 等不同字幕格式的处理 |
-| 大连影院 | 支持 DCP 试映与验证的影院信息（大众点评指路） |
-| 大连社区 | 桌游等本地兴趣社区 |
-| 个人分享 | 美食点评等个人分享 |
+| 大连影院 | 如何寻找放映影院、本地资源与注意事项（大众点评指路） |
+| 法律风险 | 中国大陆非商业性电影放映的法律风险分析 |
 | 关于 | 项目说明、验证方法论、投稿指南 |
 
 ## 投稿 · Contribute
@@ -27,7 +26,11 @@ Recording how picture, sound, and subtitles actually behave after going through 
 
 ## 隐私 · Privacy
 
-本站不公开任何联系方式。商户/影院一律以「大众点评搜索」指路。
+本站不公开任何联系方式。影院一律以「大众点评搜索」指路。
+
+## 免责声明 · Disclaimer
+
+法律风险栏目仅作研究参考，不构成法律意见。
 
 ## 本地开发 · Local dev
 
