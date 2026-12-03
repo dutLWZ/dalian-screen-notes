@@ -1,6 +1,6 @@
-name: 投稿：大连影院信息
-description: 提交或更新大连本地影院信息
-title: "[大连影院] "
+name: 投稿：影院信息
+description: 提交或更新找影院的方法与影院信息
+title: "[影院] "
 labels: ["content", "dalian"]
 body:
   - type: input
@@ -14,6 +14,6 @@ body:
     id: details
     attributes:
       label: 说明
-      description: 设备（2K/4K、SMPTE/Interop）、可预约试映/包场情况、体验、注意事项等
+      description: 设备（2K/4K、SMPTE/Interop）、可预约试映/包场情况、沟通经验、注意事项等
     validations:
       required: true

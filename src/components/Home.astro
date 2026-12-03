@@ -1,11 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { t, path } from '../i18n/ui';
-
-const latestTests = (await getCollection('tests'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
 
 const skills = [
   { name: 'cinema-verification', title: '影院适配性与实际放映验证' },
@@ -29,33 +24,11 @@ const skillUrl = (name: string, mode: 'blob' | 'raw') =>
       <span class="feature-icon">🎬</span>
       <h2>{t('home.howto.title')}</h2>
       <p>{t('home.howto.intro')}</p>
+      <p><a class="cta" href={path('find-cinema')}>{t('home.howto.ctaCinema')}</a></p>
       <ul class="plain">
-        <li>
-          <a href={path('dcp')}>{t('home.howto.ctaDcp')}</a>
-          <span class="sep">·</span>
-          <a href={path('subtitles')}>{t('home.howto.ctaSubtitles')}</a>
-        </li>
-        <li>
-          <a href={path('tests')}>{t('home.howto.ctaTests')}</a>
-          <span class="sep">·</span>
-          <a href={path('dalian-cinemas')}>{t('home.howto.ctaCinemas')}</a>
-        </li>
+        <li><a href={path('dcp')}>{t('home.howto.ctaDcp')}</a></li>
+        <li><a href={path('subtitles')}>{t('home.howto.ctaSubtitles')}</a></li>
       </ul>
-      {
-        latestTests.length > 0 && (
-          <div class="latest-mini">
-            <strong>{t('home.howto.latest')}</strong>
-            <ul class="plain">
-              {latestTests.map((entry) => (
-                <li>
-                  <a href={path(`tests/${entry.id}`)}>{entry.data.title}</a>
-                  <span class="muted"> · {entry.data.date.toISOString().slice(0, 10)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
     </section>
 
     <section class="feature feature-risk">

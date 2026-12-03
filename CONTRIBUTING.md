@@ -31,10 +31,9 @@
 
 | 栏目 | 目录 | 模板 |
 |---|---|---|
-| 验证记录 | `src/content/tests/` | `templates/test-report.md` |
+| 如何找影院 | `src/content/find-cinema/` | `templates/guide.md` |
 | DCP 制作 | `src/content/dcp/` | `templates/guide.md` |
 | 字幕工作流 | `src/content/subtitles/` | `templates/guide.md` |
-| 大连影院 | `src/content/dalian-cinemas/` | `templates/guide.md` |
 | 法律风险 | `src/content/legal/` | `templates/guide.md` |
 
 ## 本地开发
